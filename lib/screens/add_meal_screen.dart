@@ -34,9 +34,10 @@ class _AddMealScreenState extends State<AddMealScreen> {
   void initState() {
     super.initState();
 
-    if (widget.initialData != null) {
-      final meal = widget.initialData!;
+    // Load existing details when editing a meal.
+    final meal = widget.initialData;
 
+    if (meal != null) {
       nameController.text = meal.mealName;
       caloriesController.text = meal.calories.toString();
       proteinController.text = meal.protein.toString();
@@ -71,6 +72,7 @@ class _AddMealScreenState extends State<AddMealScreen> {
     final carbs = double.tryParse(carbsController.text.trim());
     final fat = double.tryParse(fatController.text.trim());
 
+    // Validate input fields.
     if (name.isEmpty ||
         calories == null ||
         protein == null ||
@@ -80,6 +82,7 @@ class _AddMealScreenState extends State<AddMealScreen> {
       return;
     }
 
+    // Prevent negative values.
     if (calories < 0 || protein < 0 || carbs < 0 || fat < 0) {
       showMessage('Values cannot be negative.');
       return;
@@ -130,14 +133,14 @@ class _AddMealScreenState extends State<AddMealScreen> {
           mealType = 'Breakfast';
         });
       }
-    } catch (e) {
-      showMessage('Unable to save meal.');
-    }
-
-    if (mounted) {
-      setState(() {
-        isSaving = false;
-      });
+    } catch (error) {
+      showMessage('Unable to save meal. Please try again.');
+    } finally {
+      if (mounted) {
+        setState(() {
+          isSaving = false;
+        });
+      }
     }
   }
 
@@ -186,7 +189,6 @@ class _AddMealScreenState extends State<AddMealScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF1F8E9),
-
       appBar: AppBar(
         automaticallyImplyLeading: false,
         title: Text(
@@ -196,7 +198,6 @@ class _AddMealScreenState extends State<AddMealScreen> {
         backgroundColor: const Color(0xFF2E7D32),
         foregroundColor: Colors.white,
       ),
-
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(

@@ -8,11 +8,12 @@ class MealRepository {
   MealRepository({FirebaseFirestore? firestore})
       : _firestore = firestore ?? FirebaseFirestore.instance;
 
+  // Firestore meals collection.
   CollectionReference<Map<String, dynamic>> get _mealCollection {
     return _firestore.collection('meals');
   }
 
-  // Get all meals from Firestore.
+  // Get all meals.
   Stream<List<Meal>> getMeals() {
     return _mealCollection
         .orderBy('createdAt', descending: true)
@@ -43,7 +44,7 @@ class MealRepository {
     await _mealCollection.doc(mealId).delete();
   }
 
-  // Get one meal by its document ID.
+  // Get a meal by its ID.
   Future<Meal?> getMealById(String mealId) async {
     final document = await _mealCollection.doc(mealId).get();
 

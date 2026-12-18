@@ -9,18 +9,23 @@ class MealHistoryScreen extends StatefulWidget {
   const MealHistoryScreen({super.key});
 
   @override
-  State<MealHistoryScreen> createState() => _MealHistoryScreenState();
+  State<MealHistoryScreen> createState() =>
+      _MealHistoryScreenState();
 }
 
 class _MealHistoryScreenState extends State<MealHistoryScreen> {
   final searchController = TextEditingController();
+
   String searchDate = '';
 
+  // Format the meal date.
   String formatDate(DateTime? date) {
     if (date == null) return 'Date unavailable';
+
     return '${date.day}/${date.month}/${date.year}';
   }
 
+  // Delete a meal after user confirmation.
   Future<void> deleteMeal(String id) async {
     final confirm = await showDialog<bool>(
       context: context,
@@ -57,15 +62,18 @@ class _MealHistoryScreenState extends State<MealHistoryScreen> {
           content: Text('Meal deleted successfully!'),
         ),
       );
-    } catch (e) {
+    } catch (error) {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to delete meal: $e')),
+        SnackBar(
+          content: Text('Failed to delete meal: $error'),
+        ),
       );
     }
   }
 
+  // Open the Add Meal screen with existing details.
   void editMeal(Meal meal) {
     Navigator.push(
       context,
@@ -78,6 +86,7 @@ class _MealHistoryScreenState extends State<MealHistoryScreen> {
     );
   }
 
+  // Display one nutrition detail.
   Widget nutritionRow(String title, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
@@ -103,6 +112,7 @@ class _MealHistoryScreenState extends State<MealHistoryScreen> {
     );
   }
 
+  // Display one meal as a card.
   Widget mealCard(Meal meal) {
     return Card(
       color: Colors.white,
@@ -152,12 +162,18 @@ class _MealHistoryScreenState extends State<MealHistoryScreen> {
                   ),
                   label: const Text(
                     'Edit',
-                    style: TextStyle(color: Color(0xFF2E7D32)),
+                    style: TextStyle(
+                      color: Color(0xFF2E7D32),
+                    ),
                   ),
                 ),
+
                 TextButton.icon(
                   onPressed: () => deleteMeal(meal.id),
-                  icon: const Icon(Icons.delete, color: Colors.red),
+                  icon: const Icon(
+                    Icons.delete,
+                    color: Colors.red,
+                  ),
                   label: const Text(
                     'Delete',
                     style: TextStyle(color: Colors.red),
@@ -181,6 +197,7 @@ class _MealHistoryScreenState extends State<MealHistoryScreen> {
   Widget build(BuildContext context) {
     final provider = context.watch<MealProvider>();
 
+    // Search meals by date.
     final meals = provider.meals.where((meal) {
       if (searchDate.isEmpty) return true;
       if (meal.createdAt == null) return false;
@@ -204,7 +221,8 @@ class _MealHistoryScreenState extends State<MealHistoryScreen> {
           color: Color(0xFF2E7D32),
         ),
       )
-          : provider.errorMessage != null && provider.meals.isEmpty
+          : provider.errorMessage != null &&
+          provider.meals.isEmpty
           ? Center(
         child: Text(
           'Unable to load meals.\n${provider.errorMessage}',
@@ -213,6 +231,7 @@ class _MealHistoryScreenState extends State<MealHistoryScreen> {
       )
           : Column(
         children: [
+          // Search field.
           Padding(
             padding: const EdgeInsets.all(16),
             child: TextField(
@@ -233,6 +252,7 @@ class _MealHistoryScreenState extends State<MealHistoryScreen> {
                     ? IconButton(
                   onPressed: () {
                     searchController.clear();
+
                     setState(() {
                       searchDate = '';
                     });
@@ -249,6 +269,7 @@ class _MealHistoryScreenState extends State<MealHistoryScreen> {
             ),
           ),
 
+          // Display meal records.
           Expanded(
             child: meals.isEmpty
                 ? Center(

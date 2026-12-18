@@ -31,6 +31,7 @@ class _NutritionGoalsScreenState
     loadGoals();
   }
 
+  // Load saved nutrition goals.
   Future<void> loadGoals() async {
     final user = FirebaseAuth.instance.currentUser;
 
@@ -66,7 +67,7 @@ class _NutritionGoalsScreenState
         carbsController.text = '40';
         fatController.text = '30';
       }
-    } catch (e) {
+    } catch (error) {
       showMessage('Unable to load goals.');
     }
 
@@ -77,6 +78,7 @@ class _NutritionGoalsScreenState
     }
   }
 
+  // Save nutrition goals to Firestore.
   Future<void> saveGoals() async {
     final user = FirebaseAuth.instance.currentUser;
 
@@ -94,6 +96,7 @@ class _NutritionGoalsScreenState
     final fat =
     double.tryParse(fatController.text.trim());
 
+    // Check entered values.
     if (calories == null ||
         protein == null ||
         carbs == null ||
@@ -102,6 +105,7 @@ class _NutritionGoalsScreenState
       return;
     }
 
+    // Prevent invalid goal values.
     if (calories <= 0 ||
         protein < 0 ||
         carbs < 0 ||
@@ -127,17 +131,18 @@ class _NutritionGoalsScreenState
       });
 
       showMessage('Nutrition goals saved successfully!');
-    } catch (e) {
+    } catch (error) {
       showMessage('Unable to save nutrition goals.');
-    }
-
-    if (mounted) {
-      setState(() {
-        isSaving = false;
-      });
+    } finally {
+      if (mounted) {
+        setState(() {
+          isSaving = false;
+        });
+      }
     }
   }
 
+  // Display a message to the user.
   void showMessage(String message) {
     if (!mounted) return;
 
@@ -151,6 +156,7 @@ class _NutritionGoalsScreenState
     );
   }
 
+  // Return to the home screen.
   void goBack() {
     if (widget.onBackToHome != null) {
       widget.onBackToHome!();
@@ -159,6 +165,7 @@ class _NutritionGoalsScreenState
     }
   }
 
+  // Create a reusable goal input field.
   Widget buildGoalField({
     required String label,
     required String unit,

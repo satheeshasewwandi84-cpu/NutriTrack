@@ -11,16 +11,20 @@ class LoginFormScreen extends StatefulWidget {
 }
 
 class _LoginFormScreenState extends State<LoginFormScreen> {
+  // Controllers for email and password.
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
 
+  // Loading and password visibility.
   bool isLoading = false;
   bool hidePassword = true;
 
+  // Login function.
   Future<void> login() async {
     final email = emailController.text.trim();
     final password = passwordController.text;
 
+    // Check empty fields.
     if (email.isEmpty || password.isEmpty) {
       showMessage('Please enter email and password.');
       return;
@@ -31,6 +35,7 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
     });
 
     try {
+      // Sign in using Firebase Authentication.
       await FirebaseAuth.instance.signInWithEmailAndPassword(
         email: email,
         password: password,
@@ -38,6 +43,7 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
 
       if (!mounted) return;
 
+      // Navigate to the main application screen.
       Navigator.pushAndRemoveUntil(
         context,
         MaterialPageRoute(
@@ -45,27 +51,28 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
         ),
             (route) => false,
       );
-    } on FirebaseAuthException catch (e) {
-      String message = 'Login failed. Please try again.';
+    } on FirebaseAuthException catch (error) {
+      // Handle Firebase login errors.
+      String errorMessage = 'Login failed. Please try again.';
 
-      if (e.code == 'user-not-found') {
-        message = 'No account found. Please check your email.';
-      } else if (e.code == 'wrong-password') {
-        message = 'Incorrect password. Please try again.';
-      } else if (e.code == 'invalid-email') {
-        message = 'Please enter a valid email address.';
-      } else if (e.code == 'invalid-credential') {
-        message = 'Invalid email or password.';
-      } else if (e.code == 'user-disabled') {
-        message = 'This account is currently disabled.';
-      } else if (e.code == 'too-many-requests') {
-        message = 'Too many attempts. Please try again later.';
-      } else if (e.code == 'network-request-failed') {
-        message = 'Please check your internet connection.';
+      if (error.code == 'user-not-found') {
+        errorMessage = 'No account found. Please check your email.';
+      } else if (error.code == 'wrong-password') {
+        errorMessage = 'Incorrect password. Please try again.';
+      } else if (error.code == 'invalid-email') {
+        errorMessage = 'Please enter a valid email address.';
+      } else if (error.code == 'invalid-credential') {
+        errorMessage = 'Invalid email or password.';
+      } else if (error.code == 'user-disabled') {
+        errorMessage = 'This account is currently disabled.';
+      } else if (error.code == 'too-many-requests') {
+        errorMessage = 'Too many attempts. Please try again later.';
+      } else if (error.code == 'network-request-failed') {
+        errorMessage = 'Please check your internet connection.';
       }
 
-      showMessage(message);
-    } catch (e) {
+      showMessage(errorMessage);
+    } catch (error) {
       showMessage('Something went wrong. Please try again.');
     } finally {
       if (mounted) {
@@ -76,6 +83,7 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
     }
   }
 
+  // Display messages to the user.
   void showMessage(String message) {
     if (!mounted) return;
 
@@ -89,10 +97,12 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
     );
   }
 
+  // Release text controllers.
   @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
+
     super.dispose();
   }
 
@@ -149,6 +159,7 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
 
               const SizedBox(height: 30),
 
+              // Email field.
               TextField(
                 controller: emailController,
                 keyboardType: TextInputType.emailAddress,
@@ -183,6 +194,7 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
 
               const SizedBox(height: 20),
 
+              // Password field.
               TextField(
                 controller: passwordController,
                 obscureText: hidePassword,
@@ -230,6 +242,7 @@ class _LoginFormScreenState extends State<LoginFormScreen> {
 
               const SizedBox(height: 28),
 
+              // Login button.
               SizedBox(
                 height: 55,
                 child: ElevatedButton(

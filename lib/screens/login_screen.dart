@@ -12,7 +12,7 @@ class LoginScreen extends StatelessWidget {
       body: SafeArea(
         child: Stack(
           children: [
-            // Background image
+            // Background image.
             Positioned.fill(
               child: Image.asset(
                 'assets/images/health_fitness_background.png',
@@ -20,10 +20,11 @@ class LoginScreen extends StatelessWidget {
               ),
             ),
 
-            // Light overlay
+            // Light background overlay.
             Positioned.fill(
               child: Container(
-                color: const Color(0xFFF1F8E9).withValues(alpha: 0.25),
+                color: const Color(0xFFF1F8E9)
+                    .withValues(alpha: 0.25),
               ),
             ),
 
@@ -33,7 +34,7 @@ class LoginScreen extends StatelessWidget {
                 children: [
                   const Spacer(flex: 3),
 
-                  // App logo
+                  // Application logo.
                   Container(
                     width: 140,
                     height: 140,
@@ -81,7 +82,7 @@ class LoginScreen extends StatelessWidget {
 
                   const Spacer(flex: 4),
 
-                  // Register button
+                  // Navigate to Register Screen.
                   SizedBox(
                     width: double.infinity,
                     height: 55,
@@ -111,7 +112,7 @@ class LoginScreen extends StatelessWidget {
 
                   const SizedBox(height: 20),
 
-                  // Sign in button
+                  // Navigate to Login Form Screen.
                   TextButton(
                     onPressed: () {
                       Navigator.push(

@@ -21,7 +21,7 @@ class Meal {
     this.createdAt,
   });
 
-  // Convert a Firestore document into a Meal object.
+  // Convert Firestore data into a Meal object.
   factory Meal.fromFirestore(
       DocumentSnapshot<Map<String, dynamic>> document,
       ) {

@@ -14,6 +14,7 @@ class DashboardScreen extends StatelessWidget {
     final provider = context.watch<MealProvider>();
     final today = DateTime.now();
 
+    // Get today's meals.
     final todayMeals = provider.meals.where((meal) {
       final date = meal.createdAt;
 
@@ -23,6 +24,7 @@ class DashboardScreen extends StatelessWidget {
           date.day == today.day;
     });
 
+    // Calculate today's nutrition values.
     double calories = 0;
     double protein = 0;
     double carbs = 0;
@@ -39,13 +41,13 @@ class DashboardScreen extends StatelessWidget {
       backgroundColor: const Color(0xFFF1F8E9),
 
       appBar: AppBar(
-        backgroundColor: const Color(0xFF2E7D32),
-        foregroundColor: Colors.white,
-        centerTitle: true,
         title: const Text(
           'NutriTrack',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF2E7D32),
+        foregroundColor: Colors.white,
       ),
 
       body: provider.isLoading
@@ -138,6 +140,7 @@ class DashboardScreen extends StatelessWidget {
 
             const SizedBox(height: 28),
 
+            // Open Add Meal screen.
             SizedBox(
               width: double.infinity,
               height: 55,
@@ -165,6 +168,7 @@ class DashboardScreen extends StatelessWidget {
 
             const SizedBox(height: 14),
 
+            // Open Meal History screen.
             SizedBox(
               width: double.infinity,
               height: 55,

@@ -60,6 +60,7 @@ class NutritionTipsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFF1F8E9),
+
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: const Color(0xFF2E7D32),
@@ -73,6 +74,7 @@ class NutritionTipsScreen extends StatelessWidget {
           ),
         ),
       ),
+
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -86,7 +88,9 @@ class NutritionTipsScreen extends StatelessWidget {
                 color: Color(0xFF263238),
               ),
             ),
+
             const SizedBox(height: 10),
+
             const Text(
               'Simple tips to help you make better food choices '
                   'and maintain a healthy lifestyle.',
@@ -96,8 +100,10 @@ class NutritionTipsScreen extends StatelessWidget {
                 color: Color(0xFF455A64),
               ),
             ),
+
             const SizedBox(height: 22),
 
+            // Display all nutrition tip categories.
             ...categories.map((category) {
               final tips = category['tips'] as List<String>;
 
@@ -116,14 +122,17 @@ class NutritionTipsScreen extends StatelessWidget {
                   childrenPadding: const EdgeInsets.fromLTRB(
                     18, 0, 18, 12,
                   ),
+
                   title: Text(
-                    category['title'],
+                    category['title'] as String,
                     style: const TextStyle(
                       fontSize: 19,
                       fontWeight: FontWeight.bold,
                       color: Color(0xFF2E7D32),
                     ),
                   ),
+
+                  // Display tips when a category is expanded.
                   children: [
                     ...tips.asMap().entries.map((entry) {
                       return Container(

@@ -11,20 +11,24 @@ class MainNavigationScreen extends StatefulWidget {
   const MainNavigationScreen({super.key});
 
   @override
-  State<MainNavigationScreen> createState() =>
-      _MainNavigationScreenState();
+  State<MainNavigationScreen> createState() {
+    return _MainNavigationScreenState();
+  }
 }
 
-class _MainNavigationScreenState
-    extends State<MainNavigationScreen> {
+class _MainNavigationScreenState extends State<MainNavigationScreen> {
+
+  // Stores the currently selected screen.
   int _selectedIndex = 0;
 
+  // Changes the selected screen.
   void changeScreen(int index) {
     setState(() {
       _selectedIndex = index;
     });
   }
 
+  // List of application screens.
   late final List<Widget> _screens = [
     const DashboardScreen(),
 
@@ -46,12 +50,15 @@ class _MainNavigationScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // Displays the selected screen.
       body: _screens[_selectedIndex],
 
+      // Bottom navigation bar.
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: changeScreen,
         type: BottomNavigationBarType.fixed,
+
         selectedItemColor: const Color(0xFF2E7D32),
         unselectedItemColor: Colors.grey,
         backgroundColor: Colors.white,
